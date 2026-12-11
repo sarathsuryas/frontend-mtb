@@ -1,0 +1,111 @@
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.register-card h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  letter-spacing: -0.6px;
+}
+
+.register-success-copy {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.register-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.register-input {
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  color: var(--text-h);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.register-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent-border);
+}
+
+.register-input[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+.register-input:disabled {
+  opacity: 0.7;
+}
+
+.register-hint {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.register-error {
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.register-alert {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: 10px;
+}
+
+.register-alert ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.register-submit {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.register-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.register-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.register-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
