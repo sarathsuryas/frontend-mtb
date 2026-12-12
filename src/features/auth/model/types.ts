@@ -25,3 +25,9 @@ export interface RegisterCustomerInput {
   phone: string
   password: string
 }
+
+export interface LoginInput {
+  actor: Actor
+  email: string
+  password: string
+}
