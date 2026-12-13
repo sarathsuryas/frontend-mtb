@@ -48,6 +48,9 @@ export function LoginForm() {
           Welcome, {session.user.name} ({session.user.actor}
           {session.user.role ? `, ${session.user.role}` : ''}).
         </p>
+        <Link to="/home" className="register-submit" style={{ display: 'inline-block', textAlign: 'center', textDecoration: 'none' }}>
+          Go to home
+        </Link>
         <button type="button" className="register-submit" onClick={reset}>
           Log in again
         </button>

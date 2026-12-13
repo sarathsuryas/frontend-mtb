@@ -31,3 +31,12 @@ export interface LoginInput {
   email: string
   password: string
 }
+
+export interface CreateInvitationInput {
+  email: string
+  role: 'MANAGER' | 'TICKET_STAFF'
+}
+
+export interface RefreshTokenInput {
+  refreshToken: string
+}
