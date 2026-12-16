@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ChangeEvent, SubmitEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { useRegister } from '../hooks/useRegister'
 import type { RegisterCustomerInput } from '../model/types'
 import './RegisterForm.css'
@@ -225,6 +226,9 @@ export function RegisterForm() {
       <button type="submit" className="register-submit" disabled={submitting}>
         {submitting ? 'Creating account...' : 'Create account'}
       </button>
+      <p className="register-success-copy" style={{ margin: 0 }}>
+        Already have an account? <Link to="/login">Log in</Link>
+      </p>
     </form>
   )
 }

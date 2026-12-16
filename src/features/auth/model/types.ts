@@ -25,3 +25,25 @@ export interface RegisterCustomerInput {
   phone: string
   password: string
 }
+
+export interface LoginInput {
+  actor: Actor
+  email: string
+  password: string
+}
+
+export interface CreateInvitationInput {
+  email: string
+  role: 'MANAGER' | 'TICKET_STAFF'
+}
+
+export interface AcceptInvitationInput {
+  token: string
+  name: string
+  phone: string
+  password: string
+}
+
+export interface RefreshTokenInput {
+  refreshToken: string
+}

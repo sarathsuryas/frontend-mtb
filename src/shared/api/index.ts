@@ -1,2 +1,2 @@
-export { ApiError, postJson } from './http'
+export { ApiError, postJson, postJsonAuth } from './http'
 export type { ApiErrorBody } from './http'

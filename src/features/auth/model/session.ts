@@ -2,10 +2,19 @@ import type { AuthResult } from './types'
 
 const STORAGE_KEY = 'mtb.auth'
 
+function notifyAuthChanged(): void {
+  try {
+    window.dispatchEvent(new Event('auth-changed'))
+  } catch {
+    // Ignore if window is unavailable.
+  }
+}
+
 /** Persists the session returned by the auth endpoints. */
 export function saveSession(result: AuthResult): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(result))
+    notifyAuthChanged()
   } catch {
     // Persisting is best-effort; the current page keeps working without storage.
   }
@@ -40,6 +49,7 @@ export function loadSession(): AuthResult | null {
 export function clearSession(): void {
   try {
     localStorage.removeItem(STORAGE_KEY)
+    notifyAuthChanged()
   } catch {
     // Ignore storage failures.
   }
