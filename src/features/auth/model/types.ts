@@ -37,6 +37,13 @@ export interface CreateInvitationInput {
   role: 'MANAGER' | 'TICKET_STAFF'
 }
 
+export interface AcceptInvitationInput {
+  token: string
+  name: string
+  phone: string
+  password: string
+}
+
 export interface RefreshTokenInput {
   refreshToken: string
 }

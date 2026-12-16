@@ -7,6 +7,7 @@ import './App.css'
 const RegisterPage = lazy(() => import('./pages/register/RegisterPage'))
 const LoginPage = lazy(() => import('./pages/login/LoginPage'))
 const InviteStaffPage = lazy(() => import('./pages/invite-staff/InviteStaffPage'))
+const AcceptInvitationPage = lazy(() => import('./pages/accept-invitation/AcceptInvitationPage'))
 const HomePage = lazy(() => import('./pages/home/HomePage'))
 
 function App() {
@@ -39,6 +40,10 @@ function App() {
           <Route
             path="/invite"
             element={isAdmin ? <InviteStaffPage /> : <Navigate to={isAuthed ? '/home' : '/login'} replace />}
+          />
+          <Route
+            path="/accept-invitation"
+            element={isAuthed ? <Navigate to="/home" replace /> : <AcceptInvitationPage />}
           />
           <Route path="*" element={<Navigate to={isAuthed ? '/home' : '/login'} replace />} />
         </Routes>
