@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ChangeEvent, SubmitEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useLogin } from '../hooks/useLogin'
+import { getHomePathForUser } from '../model/redirectByRole'
 import type { Actor, LoginInput } from '../model/types'
 import './RegisterForm.css'
 
@@ -17,7 +18,14 @@ export function LoginForm() {
   const [values, setValues] = useState<LoginInput>(EMPTY)
   const [fieldErrors, setFieldErrors] = useState<LoginFieldErrors>({})
   const { status, error, details, session, login, reset } = useLogin()
+  const navigate = useNavigate()
   const submitting = status === 'submitting'
+
+  useEffect(() => {
+    if (status === 'success' && session) {
+      navigate(getHomePathForUser(session.user), { replace: true })
+    }
+  }, [status, session, navigate])
 
   function validate(v: LoginInput): LoginFieldErrors {
     const e: LoginFieldErrors = {}
@@ -41,6 +49,7 @@ export function LoginForm() {
   }
 
   if (status === 'success' && session) {
+    const destination = getHomePathForUser(session.user)
     return (
       <div className="register-card" role="status">
         <h1>Logged in</h1>
@@ -48,8 +57,8 @@ export function LoginForm() {
           Welcome, {session.user.name} ({session.user.actor}
           {session.user.role ? `, ${session.user.role}` : ''}).
         </p>
-        <Link to="/home" className="register-submit" style={{ display: 'inline-block', textAlign: 'center', textDecoration: 'none' }}>
-          Go to home
+        <Link to={destination} className="register-submit" style={{ display: 'inline-block', textAlign: 'center', textDecoration: 'none' }}>
+          Continue
         </Link>
         <button type="button" className="register-submit" onClick={reset}>
           Log in again
