@@ -13,6 +13,7 @@ export { inviteStaff } from './api/inviteStaff'
 export { acceptInvitation } from './api/acceptInvitation'
 export { logoutUser } from './api/logout'
 export { clearSession, loadSession, saveSession } from './model/session'
+export { getHomePathForUser } from './model/redirectByRole'
 export type {
   Actor,
   AuthResult,
